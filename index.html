@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FLUXNEWS — Technology Briefing</title>
+    <meta name="description" content="Top technology stories and visual briefings from FLUXNEWS." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="images/desktop/logo.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="home-page">
+    <div class="page-background" aria-hidden="true"></div>
+    <div class="flux-clock" role="note">
+      <span class="flux-clock__dot" aria-hidden="true"></span>
+      <span class="flux-clock__date">Date updated: UTC - 1:00 AM Thursday, 10 December 2026</span>
+    </div>    <div class="page-shell home-shell">
+      <header class="topbar">   
+        <a class="brand-group" href="index.html" aria-label="FLUXNEWS home">
+          <img class="brand-mark" src="images/desktop/logo.png" alt="" width="38" height="38" />
+          <span><span class="brand-name">FLUXNEWS</span><span class="brand-tag">Technology Briefing</span></span>
+        </a>
+
+        <input class="mobile-menu-toggle" id="mobile-menu-toggle" type="checkbox" aria-label="Toggle navigation" aria-controls="main-nav" />
+        <label class="mobile-menu-trigger" for="mobile-menu-toggle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </label>
+        <label class="mobile-menu-scrim" for="mobile-menu-toggle" aria-hidden="true"></label>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <div class="mobile-drawer-header">
+            <span>FLUXNEWS MENU</span>
+            <label class="mobile-drawer-close" for="mobile-menu-toggle" aria-hidden="true">×</label>
+          </div>
+          <div class="nav-group">
+            <span class="nav-heading">Discover</span>
+            <a href="index.html" aria-current="page">Home</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-heading">Technology</span>
+            <a href="pages/desktop/ai-automation.html">AI &amp; Automation</a>
+            <a href="pages/desktop/robotics.html">Robotics</a>
+            <a href="pages/desktop/innovative-technologies.html">Innovative Technologies</a>
+            <a href="pages/desktop/cybersecurity.html">Cybersecurity</a>
+            <a href="pages/desktop/global-news.html">Global News</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-heading">More</span>
+            <a href="pages/desktop/media.html">Media</a>
+            <a href="pages/desktop/about.html">About</a>
+          </div>
+          <div class="nav-group support-nav-group">
+            <span class="nav-heading">Support</span>
+            <a class="help-nav-link" href="pages/desktop/Help%20-%20Technology%20Briefing.html"><svg class="help-nav-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="10" y="14" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">?</text></svg>Help</a>
+          </div>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="topic-browser-trigger" popovertarget="story-browser" aria-controls="story-browser">Browse stories</button><nav id="story-browser" class="topic-browser-panel" popover aria-label="Browse stories by topic">
+    <div class="topic-browser-topic"><span>TOPIC</span><strong>Technology</strong></div>
+    <details class="topic-browser-category">
+      <summary>AI</summary>
+      <div class="topic-browser-story-tags">
+        <a href="pages/desktop/ai-automation.html#story-ai-copilots">Copilots</a>
+        <a href="pages/desktop/ai-automation.html#story-ai-applications">Applications</a>
+        <a href="pages/desktop/ai-automation.html#story-model-pipelines">Pipelines</a>
+      </div>
+    </details>
+    <details class="topic-browser-category">
+      <summary>Robotics</summary>
+      <div class="topic-browser-story-tags">
+        <a href="pages/desktop/robotics.html#story-warehouse-automation">Warehouse</a>
+        <a href="pages/desktop/robotics.html#story-humanoid-systems">Humanoids</a>
+        <a href="pages/desktop/robotics.html#story-autonomous-machines">Autonomy</a>
+      </div>
+    </details>
+    <details class="topic-browser-category">
+      <summary>Future tech</summary>
+      <div class="topic-browser-story-tags">
+        <a href="pages/desktop/innovative-technologies.html#story-quantum-computing">Quantum</a>
+        <a href="pages/desktop/innovative-technologies.html#story-chip-architectures">Chips</a>
+        <a href="pages/desktop/innovative-technologies.html#story-advanced-materials">Materials</a>
+      </div>
+    </details>
+    <details class="topic-browser-category">
+      <summary>Security</summary>
+      <div class="topic-browser-story-tags">
+        <a href="pages/desktop/cybersecurity.html#story-threat-landscape">Threats</a>
+        <a href="pages/desktop/cybersecurity.html#story-connected-devices">Devices</a>
+        <a href="pages/desktop/cybersecurity.html#story-ai-governance">AI risk</a>
+      </div>
+    </details>
+    <details class="topic-browser-category">
+      <summary>Global</summary>
+      <div class="topic-browser-story-tags">
+        <a href="pages/desktop/global-news.html#story-chip-supply">Chip supply</a>
+        <a href="pages/desktop/global-news.html#story-cloud-investment">Infrastructure</a>
+        <a href="pages/desktop/global-news.html#story-ai-partnerships">AI policy</a>
+      </div>
+    </details>
+  </nav>
+
+          <a class="subscribe-btn" href="#subscribe-modal">Subscribe</a>
+        </div>
+      </header>
+
+      <main class="home-layout" id="overview">
+        <input class="topic-choice" type="radio" name="home-topic" id="topic-featured" checked />
+        <input class="topic-choice" type="radio" name="home-topic" id="topic-ai" />
+        <input class="topic-choice" type="radio" name="home-topic" id="topic-robotics" />
+        <input class="topic-choice" type="radio" name="home-topic" id="topic-innovation" />
+        <input class="topic-choice" type="radio" name="home-topic" id="topic-security" />
+        <input class="topic-choice" type="radio" name="home-topic" id="topic-global" />
+
+        <section class="home-center" aria-label="Top technology briefing">
+          <div class="home-intro">
+            <span class="kicker">FLUXNEWS / Daily briefing</span>
+            <h1>Technology is changing the world. Start with what matters.</h1>
+            <p>A focused look at the breakthroughs, systems, and decisions shaping what comes next.</p>
+          </div>
+
+          <div class="topic-features">
+            <article class="topic-feature feature-featured">
+              <div class="topic-feature-image image-featured" role="img" aria-label="Earth at night under a red digital network"></div>
+              <div class="topic-feature-copy">
+                <span class="story-tag">The big picture · McKinsey</span>
+                <h2>This year&rsquo;s biggest tech story is leaving the screen.</h2>
+                <p>McKinsey tracks 14 technology trends for 2026. Its core finding: AI now accelerates nearly all of them, and AI infrastructure spending doubled in a single year.</p>
+                <a class="primary-btn" href="https://www.mckinsey.com/industries/healthcare/our-insights/the-top-trends-in-tech" target="_blank" rel="noopener noreferrer">Open article</a>
+              </div>
+            </article>
+
+            <article class="topic-feature" data-feature="ai">
+              <div class="topic-feature-image image-ai" role="img" aria-label="Researchers working together on artificial intelligence"></div>
+              <div class="topic-feature-copy">
+                <span class="story-tag">AI &amp; Automation · eWeek</span>
+                <h2>Enterprise AI is moving from copilots to agents.</h2>
+                <p>After two years of productivity copilots, companies are shifting to autonomous workflows run by AI agents, and trust will matter as much as the technology.</p>
+                <a class="primary-btn" href="https://www.eweek.com/news/enterprise-ai-copilots-autonomous-workflows/" target="_blank" rel="noopener noreferrer">Open article</a>
+              </div>
+            </article>
+
+            <article class="topic-feature" data-feature="robotics">
+              <div class="topic-feature-image image-robotics" role="img" aria-label="Robotics and industrial automation in a workshop"></div>
+              <div class="topic-feature-copy">
+                <span class="story-tag">Robotics · eWeek</span>
+                <h2>Humanoid robots are earning defined jobs in warehouses.</h2>
+                <p>Humanoids are moving past demos, but specialized robots remain the practical starting point for repetitive, high-volume warehouse tasks.</p>
+                <a class="primary-btn" href="https://www.eweek.com/news/humanoid-vs-traditional-warehouse-robots/" target="_blank" rel="noopener noreferrer">Open article</a>
+              </div>
+            </article>
+
+            <article class="topic-feature" data-feature="innovation">
+              <div class="topic-feature-image image-innovation" role="img" aria-label="Advanced computing hardware and circuit technology"></div>
+              <div class="topic-feature-copy">
+                <span class="story-tag">Innovative Technologies · Live Science</span>
+                <h2>Quantum error correction hits a new record.</h2>
+                <p>Quantinuum researchers report progress toward machines that can run over a million operations error-free. An outside Sandia scientist called it a significant milestone.</p>
+                <a class="primary-btn" href="https://www.livescience.com/technology/quantum/a-new-record-in-quantum-error-correction-scientists-say-breakthrough-brings-powerful-fault-tolerant-quantum-computers-closer-to-reality" target="_blank" rel="noopener noreferrer">Open article</a>
+              </div>
+            </article>
+
+            <article class="topic-feature" data-feature="security">
+              <div class="topic-feature-image image-security" role="img" aria-label="Digital security network visualization"></div>
+              <div class="topic-feature-copy">
+                <span class="story-tag">Cybersecurity · TechTarget</span>
+                <h2>Attackers are gaining speed, and AI is part of why.</h2>
+                <p>AI is speeding up phishing, lateral movement and data theft, and AI tools are becoming targets themselves. Fully autonomous attacks remain a future risk.</p>
+                <a class="primary-btn" href="https://www.techtarget.com/cybersecurity/news/366639638/News-brief-Attackers-gain-speed-in-cybersecurity-race" target="_blank" rel="noopener noreferrer">Open article</a>
+              </div>
+            </article>
+
+            <article class="topic-feature" data-feature="global">
+              <div class="topic-feature-image image-global" role="img" aria-label="Global technology teams collaborating around a digital map"></div>
+              <div class="topic-feature-copy">
+                <span class="story-tag">Global News · IEEE Spectrum</span>
+                <h2>Europe&rsquo;s AI build-out is outrunning its chip supply.</h2>
+                <p>The EU is building AI data centers that need advanced chips, yet Europe makes under 10% of the world&rsquo;s supply. Its planned Chips Act 2.0 aims to reduce that dependence.</p>
+                <a class="primary-btn" href="https://spectrum.ieee.org/europes-ai-drive" target="_blank" rel="noopener noreferrer">Open article</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="home-footer-note">Independent reporting on the technologies redefining our world.</p>
+        </section>
+
+        <aside class="topic-rail" id="topic-rail" aria-label="Choose a topic to feature">
+          <div class="topic-rail-heading">
+            <span class="section-tag">Explore by topic</span>
+            <h2>Top signals</h2>
+            <p>Select a briefing to open it here.</p>
+          </div>
+
+          <div class="topic-options">
+            <label class="topic-option option-featured" for="topic-featured">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Today's briefing</strong><small>14 trends to watch</small></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </label>
+            <label class="topic-option option-ai" for="topic-ai">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>AI &amp; Automation</strong><small>Models enter real workflows</small></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </label>
+            <label class="topic-option option-robotics" for="topic-robotics">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Robotics</strong><small>Machines adapt to new tasks</small></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </label>
+            <label class="topic-option option-innovation" for="topic-innovation">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Innovative tech</strong><small>Computing's next frontier</small></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </label>
+            <label class="topic-option option-security" for="topic-security">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Cybersecurity</strong><small>Defending connected systems</small></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </label>
+            <label class="topic-option option-global" for="topic-global">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Global News</strong><small>Technology without borders</small></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </label>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <div class="subscribe-modal" id="subscribe-modal" role="dialog" aria-modal="true" aria-labelledby="subscribe-modal-title">
+      <a class="subscribe-modal__backdrop" href="#" aria-label="Close subscribe dialog"></a>
+      <div class="subscribe-modal__card">
+        <a class="subscribe-modal__close" href="#" aria-label="Close subscribe dialog">×</a>
+        <!-- Showcase images are stored in the project-root assets/ folder. -->
+        <picture class="subscribe-modal__image">
+          <source media="(min-width: 769px)" srcset="images/desktop/App_Showcase_pc.png">
+          <source media="(max-width: 768px)" srcset="images/mobile/App_Showcase_mobile.png">
+          <img src="images/mobile/App_Showcase_mobile.png" alt="FLUXNEWS app shown on phone, tablet, and laptop" loading="lazy">
+        </picture>
+        <div class="subscribe-modal__visual-space" aria-hidden="true"></div>
+        <div class="subscribe-modal__info">
+          <p class="subscribe-modal__eyebrow">GET THE APP</p>
+          <h2 id="subscribe-modal-title">Your tech briefing, on the go.</h2>
+          <p class="subscribe-modal__description">Get breaking alerts and save stories for later.</p>
+          <div class="subscribe-modal__stats">
+            <div class="subscribe-modal__stat"><strong>2.4M+</strong><span>Downloads</span></div>
+            <div class="subscribe-modal__stat"><strong>850K</strong><span>Active readers</span></div>
+            <div class="subscribe-modal__stat"><strong>4.8 ★</strong><span>Rating</span></div>
+          </div>
+          <ul class="subscribe-modal__features">
+            <li>Breaking tech alerts</li>
+            <li>Offline reading</li>
+            <li>Personalized topics</li>
+            <li>Dark mode</li>
+          </ul>
+          <div class="subscribe-modal__downloads">
+            <a class="subscribe-modal__download" href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.1c0-2 1.6-3 1.7-3.1-.9-1.3-2.3-1.5-2.8-1.5-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.5.8-3.2 2-1.4 2.4-.3 6 .9 7.9.6.9 1.4 1.8 2.4 1.7.9 0 1.3-.6 2.4-.6s1.5.6 2.5.6 1.7-1 2.3-1.9c.7-1 1-2.1 1-2.2-.1 0-2-.8-2-2.9Z"/><path d="M14.4 5.7c.5-.6.8-1.4.8-2.2-.7.1-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.6-.4 2.1-1.1Z"/></svg><span>Download on the App Store</span></a>
+            <a class="subscribe-modal__download" href="https://play.google.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17l9.1-8.5L5 3.5Z"/><path d="m5 3.5 10.2 5.9-2.4 2.2L5 3.5Z"/><path d="m5 20.5 10.2-5.9-2.4-2.2L5 20.5Z"/><path d="m12.8 11.6 3.1-2.2 2.5 1.5c.7.4.7 1.1 0 1.5l-2.5 1.5-3.1-2.3Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="subscribe-modal__download" href="https://apps.microsoft.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.5 4v7H3zM12 3.8 21 2.5V11h-9zM3 12.5h7.5v7L3 18.4zM12 12.5h9v8.9L12 20z"/></svg><span>Get it from Microsoft Store</span></a>
+          </div>
+          <p class="subscribe-modal__note">Concept demo for a school project. The app is not available yet.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

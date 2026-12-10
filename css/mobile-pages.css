@@ -1,0 +1,876 @@
+.mobile-category-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-content: start;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding-top: 20px;
+}
+
+.mobile-category-main .showcase-lead-column {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mobile-category-main .category-hero {
+  align-self: start;
+  padding: 0;
+  border: 0;
+}
+
+.mobile-category-main .category-hero h1 {
+  max-width: 18ch;
+  margin: 8px 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 8vw, 2.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.mobile-category-main .category-hero p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.mobile-category-main .showcase-lead-card {
+  display: block;
+  min-height: 0;
+  border: 1px solid rgba(255, 72, 82, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(39, 20, 24, 0.94), rgba(13, 14, 18, 0.98) 62%);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42), 0 0 28px rgba(227, 27, 50, 0.1);
+}
+
+.mobile-category-main .showcase-lead-image {
+  height: 190px;
+  min-height: 190px;
+}
+
+.mobile-category-main .showcase-lead-copy {
+  padding: 16px;
+}
+
+.mobile-category-main .showcase-lead-copy h2 {
+  margin: 8px 0 6px;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.mobile-category-main .showcase-lead-copy p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.mobile-category-main .showcase-panel {
+  min-height: 0;
+  padding: 14px;
+  overflow: visible;
+  border: 1px solid rgba(255, 72, 82, 0.2);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(20, 15, 18, 0.86), rgba(8, 9, 12, 0.93));
+  box-shadow: none;
+}
+
+.mobile-category-main .showcase-panel .section-header {
+  margin-bottom: 12px;
+}
+
+.mobile-category-main .showcase-panel .section-header h2 {
+  margin: 4px 0;
+  font-size: 1.15rem;
+}
+
+.mobile-category-main .showcase-panel-content {
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+  overflow: visible;
+}
+
+.mobile-category-main .card-grid,
+.mobile-category-main .highlight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-columns: auto;
+  grid-auto-flow: row;
+  gap: 8px;
+  overflow: visible;
+}
+
+.mobile-category-main .news-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.mobile-category-main .news-visual {
+  min-height: 100%;
+}
+
+.mobile-category-main .news-copy {
+  padding: 10px;
+}
+
+.mobile-category-main .news-copy h3,
+.mobile-category-main .focus-panel h3 {
+  margin: 6px 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.25;
+}
+
+.mobile-category-main .news-copy p,
+.mobile-category-main .focus-panel p {
+  margin: 5px 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.mobile-category-main .news-copy a,
+.mobile-category-main .focus-link,
+.mobile-category-main .showcase-contact a {
+  color: #ff7a7a;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mobile-category-main .focus-panel,
+.mobile-category-main .showcase-contact {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.mobile-category-main .focus-panel-red {
+  border-color: rgba(255, 72, 82, 0.2);
+  background: rgba(227, 27, 50, 0.08);
+}
+
+/* Media playback system */
+.media-selector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.media-showcase-layout {
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+}
+
+.media-library-panel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 72, 82, 0.28);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(20, 15, 18, 0.94), rgba(8, 9, 12, 0.97));
+}
+
+.media-library__header h2 {
+  margin: 6px 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.15rem;
+}
+
+.media-library__header p {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+}
+
+.media-library__list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  max-height: 340px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(255, 48, 63, 0.65) rgba(255, 255, 255, 0.06);
+  scrollbar-width: thin;
+}
+
+.media-library__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.media-library__select {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.media-library__thumbnail {
+  display: block;
+  width: 54px;
+  height: 50px;
+  border: 1px solid rgba(255, 72, 82, 0.26);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.media-library__text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.media-library__title {
+  overflow-wrap: break-word;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.media-library__category {
+  color: #ff858d;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.media-library__description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: 0.66rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.media-library__view {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 72, 82, 0.4);
+  border-radius: 9px;
+  background: rgba(227, 27, 50, 0.12);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.media-player-column {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 12px;
+  min-width: 0;
+}
+
+.media-player-column .category-hero {
+  align-self: start;
+  padding: 0;
+  border: 0;
+}
+
+.mobile-category-main .media-player-column .category-hero h1 {
+  max-width: 18ch;
+  margin: 8px 0;
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  line-height: 1.04;
+}
+
+.mobile-category-main .media-player-column .category-hero p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.media-player-card {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 72, 82, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(39, 20, 24, 0.94), rgba(13, 14, 18, 0.98) 62%);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4), 0 0 24px rgba(227, 27, 50, 0.1);
+}
+
+.media-player-state {
+  display: none;
+}
+
+.media-player__frame {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #050609;
+}
+
+.media-player__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #050609;
+  object-fit: contain;
+}
+
+.media-player__copy {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.media-player__copy h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.media-player__copy p {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.media-player__copy .media-player__fallback {
+  font-size: 0.72rem;
+}
+
+.media-player__copy .primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 2px;
+}
+
+#media-select-ai:checked ~ main #media-player-ai,
+#media-select-atlas-robotics:checked ~ main #media-player-atlas-robotics,
+#media-select-cybersecurity:checked ~ main #media-player-cybersecurity,
+#media-select-google-deedmind:checked ~ main #media-player-google-deedmind,
+#media-select-humanoid-robot:checked ~ main #media-player-humanoid-robot,
+#media-select-robot:checked ~ main #media-player-robot {
+  display: flex;
+}
+
+#media-select-ai:checked ~ main .media-library__select[for="media-select-ai"],
+#media-select-atlas-robotics:checked ~ main .media-library__select[for="media-select-atlas-robotics"],
+#media-select-cybersecurity:checked ~ main .media-library__select[for="media-select-cybersecurity"],
+#media-select-google-deedmind:checked ~ main .media-library__select[for="media-select-google-deedmind"],
+#media-select-humanoid-robot:checked ~ main .media-library__select[for="media-select-humanoid-robot"],
+#media-select-robot:checked ~ main .media-library__select[for="media-select-robot"] {
+  border-color: rgba(255, 72, 82, 0.7);
+  background: rgba(227, 27, 50, 0.12);
+  color: #fff;
+}
+
+#media-select-ai:checked ~ main .media-library__view[for="media-select-ai"],
+#media-select-atlas-robotics:checked ~ main .media-library__view[for="media-select-atlas-robotics"],
+#media-select-cybersecurity:checked ~ main .media-library__view[for="media-select-cybersecurity"],
+#media-select-google-deedmind:checked ~ main .media-library__view[for="media-select-google-deedmind"],
+#media-select-humanoid-robot:checked ~ main .media-library__view[for="media-select-humanoid-robot"],
+#media-select-robot:checked ~ main .media-library__view[for="media-select-robot"] {
+  border-color: rgba(255, 72, 82, 0.8);
+  background: rgba(227, 27, 50, 0.28);
+}
+
+#media-select-ai:focus-visible ~ main .media-library__select[for="media-select-ai"],
+#media-select-atlas-robotics:focus-visible ~ main .media-library__select[for="media-select-atlas-robotics"],
+#media-select-cybersecurity:focus-visible ~ main .media-library__select[for="media-select-cybersecurity"],
+#media-select-google-deedmind:focus-visible ~ main .media-library__select[for="media-select-google-deedmind"],
+#media-select-humanoid-robot:focus-visible ~ main .media-library__select[for="media-select-humanoid-robot"],
+#media-select-robot:focus-visible ~ main .media-library__select[for="media-select-robot"],
+#media-select-ai:focus-visible ~ main .media-library__view[for="media-select-ai"],
+#media-select-atlas-robotics:focus-visible ~ main .media-library__view[for="media-select-atlas-robotics"],
+#media-select-cybersecurity:focus-visible ~ main .media-library__view[for="media-select-cybersecurity"],
+#media-select-google-deedmind:focus-visible ~ main .media-library__view[for="media-select-google-deedmind"],
+#media-select-humanoid-robot:focus-visible ~ main .media-library__view[for="media-select-humanoid-robot"],
+#media-select-robot:focus-visible ~ main .media-library__view[for="media-select-robot"] {
+  outline: 2px solid #ff7180;
+  outline-offset: 2px;
+}
+
+.media-player-column {
+  gap: 12px;
+}
+
+.mobile-category-main .media-player-column .category-hero {
+  padding: 0;
+}
+
+.mobile-category-main .media-player-column .category-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+}
+
+.mobile-category-main .media-player-column .category-hero p {
+  max-width: 34ch;
+}
+
+.media-player-card {
+  border-radius: 16px;
+}
+
+.media-player__copy .primary-btn {
+  min-height: 44px;
+}
+
+/* Media page: featured Shorts with a CSS-only library */
+.media-showcase-layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  gap: 16px;
+  overflow: visible;
+}
+
+.media-player-column {
+  grid-column: 1;
+  grid-row: 1;
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+
+.media-player-column .category-hero {
+  padding: 0;
+  border: 0;
+}
+
+.media-library-panel,
+.mobile-category-main .media-library-panel {
+  grid-column: 1;
+  grid-row: 2;
+  min-height: 0;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.media-library-panel .section-header p {
+  margin: 8px 0 0;
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+}
+
+.media-library__list,
+.mobile-category-main .media-library__list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  max-height: 420px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(255, 48, 63, 0.65) rgba(255, 255, 255, 0.06);
+  scrollbar-width: thin;
+}
+
+.mobile-category-main .showcase-panel.media-library-panel .showcase-panel-content.media-library__list {
+  max-height: 420px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.media-library__select,
+.mobile-category-main .media-library__select {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.media-library__thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 104px;
+  object-fit: cover;
+}
+
+.media-library__select .news-copy {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+  padding: 14px 10px 10px;
+}
+
+.media-library__select .news-copy h3 {
+  margin: 5px 0;
+  overflow-wrap: break-word;
+}
+
+.media-library__description {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.media-library__view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 7px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 72, 82, 0.45);
+  border-radius: 8px;
+  background: rgba(227, 27, 50, 0.14);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.media-player-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 72, 82, 0.3);
+  border-radius: 16px;
+  background: #08090c;
+  isolation: isolate;
+}
+
+.media-player-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: -20px;
+  background-position: center;
+  background-size: cover;
+  content: "";
+  filter: blur(20px) brightness(0.28) saturate(0.8);
+  pointer-events: none;
+  transform: scale(1.06);
+}
+
+#media-player-ai::before {
+  background-image: linear-gradient(rgba(7, 7, 10, 0.48), rgba(7, 7, 10, 0.66)), url("../images/mobile/Neon%20AI%20Automation%20Interface%20AI%20page.png");
+}
+
+#media-player-atlas-robotics::before,
+#media-player-robot::before {
+  background-image: linear-gradient(rgba(7, 7, 10, 0.48), rgba(7, 7, 10, 0.66)), url("../images/mobile/Crimson%20Robotics%20Lab%20Interface.png");
+}
+
+#media-player-cybersecurity::before {
+  background-image: linear-gradient(rgba(7, 7, 10, 0.48), rgba(7, 7, 10, 0.66)), url("../images/mobile/Cybersecurity_Crimson.png");
+}
+
+#media-player-google-deedmind::before {
+  background-image: linear-gradient(rgba(7, 7, 10, 0.48), rgba(7, 7, 10, 0.66)), url("../images/mobile/Neon%20AI%20Automation%20Interface.png");
+}
+
+#media-player-humanoid-robot::before {
+  background-image: linear-gradient(rgba(7, 7, 10, 0.48), rgba(7, 7, 10, 0.66)), url("../images/mobile/Neon%20AI%20Robotics%20Interface.png");
+}
+
+.media-player-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.media-player__frame {
+  width: min(100%, 39.375vh);
+  max-height: 70vh;
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 72, 82, 0.55);
+  border-radius: 16px;
+  background: #050609;
+  box-shadow: 0 0 24px rgba(227, 27, 50, 0.2), 0 18px 36px rgba(0, 0, 0, 0.42);
+}
+
+.media-player__frame video,
+.media-player__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.media-player__copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px;
+}
+
+.media-player__copy h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.media-player__copy > p {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.media-player__watch {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  min-width: 0;
+  margin-top: 4px;
+}
+
+.media-player__watch .primary-btn {
+  min-height: 44px;
+}
+
+.media-player__watch small {
+  color: var(--text-subtle);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.media-player-state {
+  display: none;
+}
+
+#media-select-ai:checked ~ main #media-player-ai,
+#media-select-atlas-robotics:checked ~ main #media-player-atlas-robotics,
+#media-select-cybersecurity:checked ~ main #media-player-cybersecurity,
+#media-select-google-deedmind:checked ~ main #media-player-google-deedmind,
+#media-select-humanoid-robot:checked ~ main #media-player-humanoid-robot,
+#media-select-robot:checked ~ main #media-player-robot {
+  display: grid;
+}
+
+#media-select-ai:checked ~ main .media-library__select[for="media-select-ai"],
+#media-select-atlas-robotics:checked ~ main .media-library__select[for="media-select-atlas-robotics"],
+#media-select-cybersecurity:checked ~ main .media-library__select[for="media-select-cybersecurity"],
+#media-select-google-deedmind:checked ~ main .media-library__select[for="media-select-google-deedmind"],
+#media-select-humanoid-robot:checked ~ main .media-library__select[for="media-select-humanoid-robot"],
+#media-select-robot:checked ~ main .media-library__select[for="media-select-robot"] {
+  border-color: rgba(255, 72, 82, 0.8);
+  box-shadow: inset 4px 0 #e31b32, 0 0 18px rgba(227, 27, 50, 0.12);
+  background: rgba(227, 27, 50, 0.1);
+}
+
+#media-select-ai:focus-visible ~ main .media-library__select[for="media-select-ai"],
+#media-select-atlas-robotics:focus-visible ~ main .media-library__select[for="media-select-atlas-robotics"],
+#media-select-cybersecurity:focus-visible ~ main .media-library__select[for="media-select-cybersecurity"],
+#media-select-google-deedmind:focus-visible ~ main .media-library__select[for="media-select-google-deedmind"],
+#media-select-humanoid-robot:focus-visible ~ main .media-library__select[for="media-select-humanoid-robot"],
+#media-select-robot:focus-visible ~ main .media-library__select[for="media-select-robot"] {
+  outline: 2px solid #ff7180;
+  outline-offset: 3px;
+}
+
+/* Media page scan and description effects */
+.media-player-card::after {
+  position: absolute;
+  z-index: 2;
+  top: -90px;
+  right: 0;
+  left: 0;
+  height: 90px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 48, 63, 0.2) 70%,
+    rgba(255, 48, 63, 0.58) 98%,
+    transparent
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+#media-select-ai:checked ~ main #media-player-ai::after,
+#media-select-atlas-robotics:checked ~ main #media-player-atlas-robotics::after,
+#media-select-cybersecurity:checked ~ main #media-player-cybersecurity::after,
+#media-select-google-deedmind:checked ~ main #media-player-google-deedmind::after,
+#media-select-humanoid-robot:checked ~ main #media-player-humanoid-robot::after,
+#media-select-robot:checked ~ main #media-player-robot::after {
+  animation: scan-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s 1 both;
+}
+
+#media-select-ai:checked ~ main #media-player-ai .media-player__copy > p,
+#media-select-atlas-robotics:checked ~ main #media-player-atlas-robotics .media-player__copy > p,
+#media-select-cybersecurity:checked ~ main #media-player-cybersecurity .media-player__copy > p,
+#media-select-google-deedmind:checked ~ main #media-player-google-deedmind .media-player__copy > p,
+#media-select-humanoid-robot:checked ~ main #media-player-humanoid-robot .media-player__copy > p,
+#media-select-robot:checked ~ main #media-player-robot .media-player__copy > p {
+  clip-path: inset(0 100% 0 0);
+  text-shadow: 0 0 10px rgba(255, 72, 82, 0.18);
+  animation: media-description-type 1.8s steps(60, end) 0.25s both;
+}
+
+#media-select-ai:checked ~ main #media-player-ai .media-player__copy > p::after,
+#media-select-atlas-robotics:checked ~ main #media-player-atlas-robotics .media-player__copy > p::after,
+#media-select-cybersecurity:checked ~ main #media-player-cybersecurity .media-player__copy > p::after,
+#media-select-google-deedmind:checked ~ main #media-player-google-deedmind .media-player__copy > p::after,
+#media-select-humanoid-robot:checked ~ main #media-player-humanoid-robot .media-player__copy > p::after,
+#media-select-robot:checked ~ main #media-player-robot .media-player__copy > p::after {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  background: #ff6572;
+  content: "";
+  vertical-align: -0.15em;
+  animation: media-caret-blink 0.55s steps(2, end) 2s 4 both;
+}
+
+@keyframes media-description-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes media-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.media-player__frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.media-player__frame::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  content: "";
+  filter: blur(14px) brightness(0.38);
+  transform: scale(1.08);
+}
+
+#media-player-ai .media-player__frame::before {
+  background-image: url("../images/mobile/Neon%20AI%20Automation%20Interface%20AI%20page.png");
+}
+
+#media-player-atlas-robotics .media-player__frame::before {
+  background-image: url("../images/mobile/Crimson%20Robotics%20Lab%20Interface.png");
+}
+
+#media-player-cybersecurity .media-player__frame::before {
+  background-image: url("../images/mobile/Cybersecurity_Crimson.png");
+}
+
+#media-player-google-deedmind .media-player__frame::before {
+  background-image: url("../images/mobile/Neon%20AI%20Automation%20Interface.png");
+}
+
+#media-player-humanoid-robot .media-player__frame::before {
+  background-image: url("../images/mobile/Neon%20AI%20Robotics%20Interface.png");
+}
+
+#media-player-robot .media-player__frame::before {
+  background-image: url("../images/mobile/Crimson%20Robotics%20Lab%20Interface.png");
+}
+
+.media-player__frame video {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-player-card::after,
+  .media-player__copy > p,
+  .media-player__copy > p::after {
+    animation: none !important;
+    clip-path: none;
+    display: none !important;
+  }
+}

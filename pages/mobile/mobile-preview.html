@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FLUXNEWS — Mobile Preview</title>
+    <meta name="description" content="A phone-sized preview of the FLUXNEWS technology briefing." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="../../images/mobile/logo.png" />
+    <link rel="stylesheet" href="../../css/mobile-style.css" />
+    <style>
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .preview-frame {
+        position: relative;
+        width: min(100%, 430px);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 8px 16px 40px;
+      }
+
+      .preview-clock {
+        position: relative;
+        inset: auto;
+        z-index: 1;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        margin-bottom: 20px;
+        padding: 8px 10px;
+        font-size: 0.62rem;
+      }
+
+      .mobile-header {
+        position: relative;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .preview-brand {
+        flex: 0 0 auto;
+        gap: 9px;
+      }
+
+      .preview-brand .brand-mark {
+        width: 44px;
+        height: 44px;
+        font-size: 1.18rem;
+      }
+
+      .preview-brand .brand-name {
+        font-size: 1.04rem;
+        letter-spacing: 0.1em;
+      }
+
+      .preview-brand .brand-tag {
+        font-size: 0.64rem;
+        letter-spacing: 0.04em;
+      }
+
+      .mobile-icon-button {
+        display: grid;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .mobile-icon-button::-webkit-details-marker {
+        display: none;
+      }
+
+      .mobile-icon-button svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+      }
+
+      .mobile-nav,
+      .browse-toggle {
+        position: relative;
+        flex: 0 0 auto;
+      }
+
+      .mobile-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+      }
+
+      .browse-trigger {
+        flex-basis: 40px;
+      }
+
+      .mobile-subscribe {
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .mobile-nav__scrim {
+        display: block;
+        position: fixed;
+        z-index: 80;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.68);
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transition: opacity 240ms ease, visibility 240ms;
+      }
+
+      .mobile-nav__toggle {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .mobile-nav__toggle:focus-visible + .mobile-nav__trigger {
+        outline: 2px solid #ff7180;
+        outline-offset: 3px;
+      }
+
+      .mobile-nav__panel {
+        position: fixed;
+        z-index: 81;
+        inset: 0 auto 0 0;
+        width: min(82vw, 320px);
+        overflow-y: auto;
+        padding: 58px 18px 24px;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+        background: #111114;
+        box-shadow: 18px 0 50px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, visibility 320ms;
+      }
+
+      .mobile-nav__toggle:checked ~ .mobile-nav__scrim {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+      }
+
+      .mobile-nav__toggle:checked ~ .mobile-nav__panel {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0);
+        visibility: visible;
+      }
+
+      .mobile-nav__title {
+        display: block;
+        color: #ff5265;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .mobile-nav__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+
+      .mobile-nav__close {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        cursor: pointer;
+        font-size: 1.2rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mobile-nav__scrim,
+        .mobile-nav__panel {
+          transition: none;
+        }
+      }
+
+      .mobile-nav__group {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 18px;
+      }
+
+      .mobile-nav__group strong {
+        padding: 0 8px;
+        color: #ff7180;
+        font-size: 0.67rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .mobile-nav__group a {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+        color: var(--ice-white);
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+
+      .mobile-nav__group a[aria-current="page"] {
+        background: rgba(227, 27, 50, 0.14);
+        color: #ff7180;
+      }
+
+      .browse-panel {
+        position: fixed;
+        z-index: 70;
+        top: 124px;
+        left: 50%;
+        width: min(340px, calc(100% - 24px));
+        max-height: calc(100vh - 142px);
+        overflow-y: auto;
+        padding: 16px;
+        transform: translateX(-50%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 16px;
+        background: rgba(15, 15, 18, 0.98);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62);
+      }
+
+      .browse-panel__heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        padding: 2px 4px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .browse-panel__heading span {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .browse-panel__heading strong {
+        color: #ff6873;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .browse-panel details {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      .browse-panel summary {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        color: var(--ice-white);
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        list-style: none;
+        text-transform: uppercase;
+      }
+
+      .browse-panel summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .browse-panel summary::after {
+        margin-left: auto;
+        color: #ff5b67;
+        content: "+";
+        font-size: 1rem;
+      }
+
+      .browse-panel details[open] summary::after {
+        content: "−";
+      }
+
+      .browse-panel__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 10px 7px;
+        padding: 2px 4px 2px 12px;
+        border-left: 1px solid rgba(255, 48, 63, 0.4);
+      }
+
+      .browse-panel__links a {
+        padding: 7px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: var(--text-soft);
+        font-size: 0.72rem;
+        text-decoration: none;
+      }
+
+      .preview-main {
+        display: grid;
+        gap: 18px;
+        padding-top: 20px;
+      }
+
+      .preview-kicker,
+      .preview-story-tag,
+      .preview-section-tag {
+        color: #ff7180;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .preview-intro h1 {
+        max-width: 18ch;
+        margin: 8px 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2rem, 8vw, 2.4rem);
+        letter-spacing: -0.04em;
+        line-height: 1.04;
+      }
+
+      .preview-intro p {
+        max-width: 34ch;
+        margin: 0;
+        color: var(--text-subtle);
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .preview-story-card {
+        overflow: hidden;
+        border: 1px solid rgba(255, 72, 82, 0.25);
+        border-radius: 16px;
+        background: linear-gradient(145deg, rgba(39, 20, 24, 0.94), rgba(13, 14, 18, 0.98) 62%);
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42), 0 0 28px rgba(227, 27, 50, 0.1);
+      }
+
+      .preview-story-card__image {
+        min-height: 190px;
+      }
+
+      .preview-story-card__copy {
+        padding: 16px;
+      }
+
+      .preview-story-card h2 {
+        margin: 8px 0 6px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.35rem;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+
+      .preview-story-card p {
+        margin: 0;
+        color: var(--text-subtle);
+        font-size: 0.86rem;
+        line-height: 1.5;
+      }
+
+      .preview-story-card .primary-btn {
+        width: fit-content;
+        min-height: 42px;
+        margin-top: 14px;
+        padding: 0 16px;
+        font-size: 0.8rem;
+      }
+
+      .preview-topics {
+        padding: 14px;
+        border: 1px solid rgba(255, 72, 82, 0.2);
+        border-radius: 16px;
+        background: linear-gradient(155deg, rgba(20, 15, 18, 0.86), rgba(8, 9, 12, 0.93));
+      }
+
+      .preview-topics h2 {
+        margin: 4px 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.15rem;
+      }
+
+      .preview-topics__hint {
+        margin: 0 0 12px;
+        color: var(--text-subtle);
+        font-size: 0.76rem;
+      }
+
+      .preview-topics .topic-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .preview-topics .topic-option {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 7px;
+        min-height: 58px;
+        padding: 7px;
+        border-radius: 11px;
+      }
+
+      .preview-topics .topic-option-image {
+        min-height: 38px;
+        border-radius: 8px;
+      }
+
+      .preview-topics .topic-option-copy strong {
+        font-size: 0.72rem;
+        line-height: 1.2;
+        white-space: normal;
+      }
+
+      .preview-topics .topic-option-copy small,
+      .preview-topics .topic-arrow {
+        display: none;
+      }
+
+      .preview-footer {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      @media (max-width: 390px) {
+        .preview-brand {
+          gap: 7px;
+        }
+
+        .preview-brand .brand-name {
+          font-size: 0.95rem;
+        }
+
+        .preview-brand .brand-tag {
+          font-size: 0.58rem;
+        }
+
+        .mobile-header {
+          gap: 6px;
+        }
+
+        .mobile-actions {
+          gap: 6px;
+        }
+
+        .mobile-subscribe {
+          padding: 0 10px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .preview-frame {
+          padding-right: 12px;
+          padding-left: 12px;
+          overflow-x: clip;
+        }
+
+        .mobile-header {
+          display: grid;
+          grid-template-areas:
+            "brand menu"
+            "actions actions";
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 8px;
+        }
+
+        .preview-brand {
+          grid-area: brand;
+          min-width: 0;
+        }
+
+        .mobile-nav {
+          grid-area: menu;
+        }
+
+        .mobile-actions {
+          grid-area: actions;
+          width: 100%;
+          justify-content: flex-end;
+          margin-left: 0;
+        }
+
+        .mobile-actions .mobile-subscribe {
+          width: auto;
+          flex: 0 0 auto;
+        }
+
+        .preview-brand .brand-mark,
+        .mobile-icon-button {
+          width: 36px;
+          height: 36px;
+        }
+
+        .mobile-icon-button {
+          flex-basis: 36px;
+        }
+
+        .browse-trigger {
+          flex-basis: 36px;
+        }
+
+        .mobile-subscribe {
+          min-height: 36px;
+        }
+      }
+
+      @media (max-width: 240px) {
+        .preview-frame {
+          padding-right: 8px;
+          padding-left: 8px;
+        }
+
+        .preview-brand {
+          gap: 6px;
+        }
+
+        .preview-brand .brand-mark {
+          width: 34px;
+          height: 34px;
+        }
+
+        .preview-brand .brand-name {
+          font-size: 0.72rem;
+          letter-spacing: 0.06em;
+        }
+
+        .preview-brand .brand-tag {
+          display: none;
+        }
+
+        .mobile-header {
+          gap: 6px;
+        }
+
+        .mobile-icon-button {
+          flex-basis: 32px;
+          width: 32px;
+          height: 32px;
+        }
+
+        .browse-trigger {
+          flex-basis: 32px;
+        }
+
+        .mobile-actions {
+          gap: 6px;
+        }
+
+        .mobile-subscribe {
+          min-height: 32px;
+          padding: 0 9px;
+          font-size: 0.68rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-background" aria-hidden="true"></div>
+    <div class="preview-frame">
+      <div class="flux-clock preview-clock" role="note">
+        <span class="flux-clock__dot" aria-hidden="true"></span>
+        <span class="flux-clock__date">Date updated: UTC - 1:00 AM Thursday, 10 December 2026</span>
+      </div>
+
+      <header class="mobile-header">
+        <a class="brand-group preview-brand" href="index-mobile.html" aria-label="FLUXNEWS home">
+          <img class="brand-mark" src="../../images/mobile/logo.png" alt="" width="38" height="38" />
+          <span><span class="brand-name">FLUXNEWS</span><span class="brand-tag">Technology Briefing</span></span>
+        </a>
+
+        <div class="mobile-nav">
+          <input class="mobile-nav__toggle" id="mobile-nav-toggle" type="checkbox" aria-label="Toggle navigation" aria-controls="mobile-nav-panel" />
+          <label class="mobile-icon-button mobile-nav__trigger" for="mobile-nav-toggle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </label>
+          <label class="mobile-nav__scrim" for="mobile-nav-toggle" aria-hidden="true"></label>
+          <nav class="mobile-nav__panel" id="mobile-nav-panel" aria-label="Main navigation">
+            <div class="mobile-nav__header">
+              <span class="mobile-nav__title">FLUXNEWS MENU</span>
+              <label class="mobile-nav__close" for="mobile-nav-toggle" aria-hidden="true">×</label>
+            </div>
+            <div class="mobile-nav__group">
+              <strong>Discover</strong>
+              <a href="index-mobile.html" aria-current="page">Home</a>
+            </div>
+            <div class="mobile-nav__group">
+              <strong>Technology</strong>
+              <a href="ai-automation-mobile.html">AI &amp; Automation</a>
+              <a href="robotics-mobile.html">Robotics</a>
+              <a href="innovative-technologies-mobile.html">Innovative Technologies</a>
+              <a href="cybersecurity-mobile.html">Cybersecurity</a>
+              <a href="global-news-mobile.html">Global News</a>
+            </div>
+            <div class="mobile-nav__group">
+              <strong>More</strong>
+              <a href="media-mobile.html">Media</a>
+              <a href="about-mobile.html">About</a>
+            </div>
+            <div class="mobile-nav__group support-nav-group">
+              <strong>Support</strong>
+              <a class="help-nav-link" href="help-mobile.html"><svg class="help-nav-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="10" y="14" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">?</text></svg>Help</a>
+            </div>
+          </nav>
+        </div>
+
+        <div class="mobile-actions">
+          <details class="browse-toggle">
+            <summary class="mobile-icon-button browse-trigger" aria-label="Browse stories" title="Browse stories">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.3" />
+                <path d="m15.5 15.5 4 4" />
+              </svg>
+            </summary>
+            <nav class="browse-panel" aria-label="Browse stories by topic">
+              <div class="browse-panel__heading"><span>TOPIC</span><strong>Technology</strong></div>
+              <details>
+                <summary>AI</summary>
+                <div class="browse-panel__links">
+                  <a href="ai-automation-mobile.html#story-ai-copilots">Copilots</a>
+                  <a href="ai-automation-mobile.html#story-ai-applications">Applications</a>
+                  <a href="ai-automation-mobile.html#story-model-pipelines">Pipelines</a>
+                </div>
+              </details>
+              <details>
+                <summary>Robotics</summary>
+                <div class="browse-panel__links">
+                  <a href="robotics-mobile.html#story-warehouse-automation">Warehouse</a>
+                  <a href="robotics-mobile.html#story-humanoid-systems">Humanoids</a>
+                  <a href="robotics-mobile.html#story-autonomous-machines">Autonomy</a>
+                </div>
+              </details>
+              <details>
+                <summary>Future tech</summary>
+                <div class="browse-panel__links">
+                  <a href="innovative-technologies-mobile.html#story-quantum-computing">Quantum</a>
+                  <a href="innovative-technologies-mobile.html#story-chip-architectures">Chips</a>
+                  <a href="innovative-technologies-mobile.html#story-advanced-materials">Materials</a>
+                </div>
+              </details>
+              <details>
+                <summary>Security</summary>
+                <div class="browse-panel__links">
+                  <a href="cybersecurity-mobile.html#story-threat-landscape">Threats</a>
+                  <a href="cybersecurity-mobile.html#story-connected-devices">Devices</a>
+                  <a href="cybersecurity-mobile.html#story-ai-governance">AI risk</a>
+                </div>
+              </details>
+              <details>
+                <summary>Global</summary>
+                <div class="browse-panel__links">
+                  <a href="global-news-mobile.html#story-chip-supply">Chip supply</a>
+                  <a href="global-news-mobile.html#story-cloud-investment">Infrastructure</a>
+                  <a href="global-news-mobile.html#story-ai-partnerships">AI policy</a>
+                </div>
+              </details>
+            </nav>
+          </details>
+          <a class="subscribe-btn mobile-subscribe" href="#subscribe-modal">Subscribe</a>
+        </div>
+      </header>
+
+      <main class="preview-main">
+        <section class="preview-intro" aria-label="Daily briefing">
+          <span class="preview-kicker">FLUXNEWS / Daily briefing</span>
+          <h1>Technology is changing the world. Start with what matters.</h1>
+          <p>A focused look at the breakthroughs, systems, and decisions shaping what comes next.</p>
+        </section>
+
+        <article class="preview-story-card">
+          <div class="topic-feature-image image-featured preview-story-card__image" role="img" aria-label="Earth at night under a red digital network"></div>
+          <div class="preview-story-card__copy">
+            <span class="preview-story-tag">The big picture · McKinsey</span>
+            <h2>This year&rsquo;s biggest tech story is leaving the screen.</h2>
+            <p>McKinsey tracks 14 technology trends for 2026. Its core finding: AI now accelerates nearly all of them, and AI infrastructure spending doubled in a single year.</p>
+            <a class="primary-btn" href="https://www.mckinsey.com/industries/healthcare/our-insights/the-top-trends-in-tech" target="_blank" rel="noopener noreferrer">Open article</a>
+          </div>
+        </article>
+
+        <section class="preview-topics" aria-label="Explore by topic">
+          <span class="preview-section-tag">Explore by topic</span>
+          <h2>Top signals</h2>
+          <p class="preview-topics__hint">Select a briefing to open it here.</p>
+          <div class="topic-options">
+            <a class="topic-option option-featured" href="index-mobile.html">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Today&rsquo;s briefing</strong></span>
+            </a>
+            <a class="topic-option option-ai" href="ai-automation-mobile.html">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>AI &amp; Automation</strong></span>
+            </a>
+            <a class="topic-option option-robotics" href="robotics-mobile.html">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Robotics</strong></span>
+            </a>
+            <a class="topic-option option-innovation" href="innovative-technologies-mobile.html">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Innovative tech</strong></span>
+            </a>
+            <a class="topic-option option-security" href="cybersecurity-mobile.html">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Cybersecurity</strong></span>
+            </a>
+            <a class="topic-option option-global" href="global-news-mobile.html">
+              <span class="topic-option-image" aria-hidden="true"></span>
+              <span class="topic-option-copy"><strong>Global News</strong></span>
+            </a>
+          </div>
+        </section>
+
+        <p class="preview-footer">Independent reporting on the technologies redefining our world.</p>
+      </main>
+    </div>
+    <div class="subscribe-modal" id="subscribe-modal" role="dialog" aria-modal="true" aria-labelledby="subscribe-modal-title">
+      <a class="subscribe-modal__backdrop" href="#" aria-label="Close subscribe dialog"></a>
+      <div class="subscribe-modal__card">
+        <a class="subscribe-modal__close" href="#" aria-label="Close subscribe dialog">×</a>
+        <!-- Showcase images are stored in the project-root assets/ folder. -->
+        <picture class="subscribe-modal__image">
+          <source media="(min-width: 769px)" srcset="../../images/desktop/App_Showcase_pc.png">
+          <source media="(max-width: 768px)" srcset="../../images/mobile/App_Showcase_mobile.png">
+          <img src="../../images/mobile/App_Showcase_mobile.png" alt="FLUXNEWS app shown on phone, tablet, and laptop" loading="lazy">
+        </picture>
+        <div class="subscribe-modal__visual-space" aria-hidden="true"></div>
+        <div class="subscribe-modal__info">
+          <p class="subscribe-modal__eyebrow">GET THE APP</p>
+          <h2 id="subscribe-modal-title">Your tech briefing, on the go.</h2>
+          <p class="subscribe-modal__description">Get breaking alerts and save stories for later.</p>
+          <div class="subscribe-modal__stats"><div class="subscribe-modal__stat"><strong>2.4M+</strong><span>Downloads</span></div><div class="subscribe-modal__stat"><strong>850K</strong><span>Active readers</span></div><div class="subscribe-modal__stat"><strong>4.8 ★</strong><span>Rating</span></div></div>
+          <ul class="subscribe-modal__features"><li>Breaking tech alerts</li><li>Offline reading</li><li>Personalized topics</li><li>Dark mode</li></ul>
+          <div class="subscribe-modal__downloads">
+            <a class="subscribe-modal__download" href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.1c0-2 1.6-3 1.7-3.1-.9-1.3-2.3-1.5-2.8-1.5-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.5.8-3.2 2-1.4 2.4-.3 6 .9 7.9.6.9 1.4 1.8 2.4 1.7.9 0 1.3-.6 2.4-.6s1.5.6 2.5.6 1.7-1 2.3-1.9c.7-1 1-2.1 1-2.2-.1 0-2-.8-2-2.9Z"/><path d="M14.4 5.7c.5-.6.8-1.4.8-2.2-.7.1-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.6-.4 2.1-1.1Z"/></svg><span>Download on the App Store</span></a>
+            <a class="subscribe-modal__download" href="https://play.google.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17l9.1-8.5L5 3.5Z"/><path d="m5 3.5 10.2 5.9-2.4 2.2L5 3.5Z"/><path d="m5 20.5 10.2-5.9-2.4-2.2L5 20.5Z"/><path d="m12.8 11.6 3.1-2.2 2.5 1.5c.7.4.7 1.1 0 1.5l-2.5 1.5-3.1-2.3Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="subscribe-modal__download" href="https://apps.microsoft.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.5 4v7H3zM12 3.8 21 2.5V11h-9zM3 12.5h7.5v7L3 18.4zM12 12.5h9v8.9L12 20z"/></svg><span>Get it from Microsoft Store</span></a>
+          </div>
+          <p class="subscribe-modal__note">Concept demo for a school project. The app is not available yet.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
