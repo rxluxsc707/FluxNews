@@ -6351,6 +6351,49 @@ main.showcase-layout.media-showcase-layout > .media-library-panel {
   }
 }
 
+@media (max-width: 768px) {
+  .home-page .flux-clock,
+  .showcase-page .flux-clock,
+  .ai-page .flux-clock,
+  .help-page .flux-clock {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: none;
+    min-width: 0;
+    justify-content: center;
+    margin: 8px auto 12px;
+    white-space: normal;
+  }
+
+  .home-page .flux-clock__date,
+  .showcase-page .flux-clock__date,
+  .ai-page .flux-clock__date,
+  .help-page .flux-clock__date {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: clamp(0.68rem, 3.2vw, 0.76rem);
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 620px) {
+  .home-page .topic-rail-heading .section-tag {
+    font-size: 0.7rem;
+  }
+
+  .home-page .topic-rail-heading h2 {
+    font-size: 1.12rem;
+  }
+
+  .home-page .topic-option-copy strong {
+    font-size: 0.76rem;
+    line-height: 1.2;
+  }
+}
+
 @media (max-width: 768px), (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
   .home-page .topbar,
   .showcase-page .topbar {
@@ -6470,7 +6513,9 @@ main.showcase-layout.media-showcase-layout > .media-library-panel {
   }
 
   .home-page .topic-browser-trigger,
-  .showcase-page .topic-browser-trigger {
+  .showcase-page .topic-browser-trigger,
+  .ai-page .topic-browser-trigger,
+  .help-page .topic-browser-trigger {
     background-image: url("../images/search-icon.svg");
     background-position: center;
     background-repeat: no-repeat;
@@ -6480,7 +6525,11 @@ main.showcase-layout.media-showcase-layout > .media-library-panel {
   .home-page .topic-browser-trigger::before,
   .home-page .topic-browser-trigger::after,
   .showcase-page .topic-browser-trigger::before,
-  .showcase-page .topic-browser-trigger::after {
+  .showcase-page .topic-browser-trigger::after,
+  .ai-page .topic-browser-trigger::before,
+  .ai-page .topic-browser-trigger::after,
+  .help-page .topic-browser-trigger::before,
+  .help-page .topic-browser-trigger::after {
     display: none;
   }
 }

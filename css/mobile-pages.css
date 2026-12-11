@@ -198,7 +198,7 @@
 .media-library__header p {
   margin: 0;
   color: var(--text-subtle);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
 }
 
 .media-library__list {
@@ -258,13 +258,13 @@
 
 .media-library__title {
   overflow-wrap: break-word;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   line-height: 1.2;
 }
 
 .media-library__category {
   color: #ff858d;
-  font-size: 0.66rem;
+  font-size: 0.74rem;
   font-weight: 700;
 }
 
@@ -272,8 +272,8 @@
   display: -webkit-box;
   overflow: hidden;
   color: var(--text-subtle);
-  font-size: 0.66rem;
-  line-height: 1.35;
+  font-size: 0.84rem;
+  line-height: 1.4;
   overflow-wrap: break-word;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -289,7 +289,7 @@
   border-radius: 9px;
   background: rgba(227, 27, 50, 0.12);
   color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 800;
   text-align: center;
   text-decoration: none;
@@ -378,13 +378,13 @@
 .media-player__copy p {
   margin: 0;
   color: var(--text-subtle);
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: 0.95rem;
+  line-height: 1.55;
   overflow-wrap: break-word;
 }
 
 .media-player__copy .media-player__fallback {
-  font-size: 0.72rem;
+  font-size: 0.85rem;
 }
 
 .media-player__copy .primary-btn {
@@ -501,7 +501,7 @@
 .media-library-panel .section-header p {
   margin: 8px 0 0;
   color: var(--text-subtle);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
 }
 
 .media-library__list,
@@ -571,7 +571,7 @@
   min-width: 0;
   overflow: hidden;
   color: var(--text-subtle);
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   line-height: 1.4;
   overflow-wrap: break-word;
   -webkit-box-orient: vertical;
@@ -872,5 +872,46 @@
     animation: none !important;
     clip-path: none;
     display: none !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .mobile-category-main .showcase-lead-copy p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .mobile-category-main .news-copy h3,
+  .mobile-category-main .focus-panel h3 {
+    font-size: 1rem;
+  }
+
+  .mobile-category-main .news-copy p,
+  .mobile-category-main .focus-panel p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .mobile-category-main .news-copy a,
+  .mobile-category-main .focus-link,
+  .mobile-category-main .showcase-contact a {
+    font-size: 0.86rem;
+  }
+
+  .help-faq-item > summary {
+    font-size: 1.05rem;
+  }
+
+  .help-faq-item > p,
+  .help-contact-card > p {
+    font-size: 0.98rem;
+  }
+
+  .help-field label {
+    font-size: 0.95rem;
+  }
+
+  .help-hint {
+    font-size: 0.86rem;
   }
 }
