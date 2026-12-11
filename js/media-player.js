@@ -8,7 +8,7 @@ function getSelectedPanel() {
     : null;
 }
 
-function showVideoError(video) {
+function showVideoError(video, text = "Video failed to load. Check that the selected media file is available.") {
   const panel = video.closest(".media-player-state");
   if (panel !== getSelectedPanel()) return;
 
@@ -21,12 +21,20 @@ function showVideoError(video) {
     message.setAttribute("role", "status");
     copy.append(message);
   }
-  message.textContent = "Video failed to load. Check that the media folder is available and open the site over HTTP or HTTPS.";
+  message.textContent = text;
 }
 
 function syncVideoSelection() {
   const selectedPanel = getSelectedPanel();
   if (!selectedPanel) return;
+
+  if (window.location.protocol === "file:") {
+    showVideoError(
+      selectedPanel.querySelector("video"),
+      "Videos need the local server. From the project folder, run `node js/serve.js`, then open http://127.0.0.1:4173/pages/desktop/media.html."
+    );
+    return;
+  }
 
   videos.forEach((video) => {
     const isSelected = video.closest(".media-player-state") === selectedPanel;
