@@ -236,6 +236,35 @@ select {
   min-height: 0;
 }
 
+.browse-panel__search {
+  width: 100%;
+  min-height: 42px;
+  margin: 4px 0 8px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ice-white);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.browse-panel__search::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.browse-panel__search:focus-visible {
+  border-color: #ff6873;
+  box-shadow: 0 0 0 3px rgba(255, 72, 82, 0.18);
+}
+
+.browse-panel__empty {
+  margin: 8px 4px;
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+}
+
 .topic-feature {
   display: none;
   grid-template-rows: minmax(150px, 1fr) auto;
